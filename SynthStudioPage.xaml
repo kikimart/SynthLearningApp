@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+ x:Class="SynthLearningApp.SynthStudioPage" Title="MODULAR PLAYGROUND" BackgroundColor="{StaticResource PageBackground}">
+ <ScrollView><VerticalStackLayout Padding="18" Spacing="14">
+  <Label Text="MODULAR PLAYGROUND" TextColor="{StaticResource Accent}" FontSize="12" FontAttributes="Bold"/>
+  <Label Text="自由にパッチして遊ぼう" FontSize="25" FontAttributes="Bold"/>
+  <Label Text="Lessonで学んだモジュールを一つの音へ組み合わせます。操作は再生中にも反映されます。" FontSize="13"/>
+
+  <Border BackgroundColor="{StaticResource CardBackground}" Stroke="#34577A" Padding="15" StrokeShape="RoundRectangle 16"><VerticalStackLayout Spacing="9">
+   <Label Text="VCO + MIXER" TextColor="{StaticResource Primary}" FontSize="18" FontAttributes="Bold"/>
+   <Picker x:Name="WaveformPicker" SelectedIndex="0" SelectedIndexChanged="OnPatchChanged" TextColor="White" BackgroundColor="#253044"><Picker.Items><x:String>SINE</x:String><x:String>SQUARE</x:String><x:String>SAWTOOTH</x:String><x:String>TRIANGLE</x:String></Picker.Items></Picker>
+   <Grid ColumnDefinitions="*,Auto"><Label Text="Pitch"/><Label x:Name="PitchLabel" Grid.Column="1" Text="220 Hz"/></Grid><Slider x:Name="PitchSlider" Minimum="55" Maximum="880" Value="220" ValueChanged="OnPatchChanged"/>
+   <Grid ColumnDefinitions="*,Auto"><Label Text="Detune"/><Label x:Name="DetuneLabel" Grid.Column="1" Text="7 cent"/></Grid><Slider x:Name="DetuneSlider" Minimum="-30" Maximum="30" Value="7" ValueChanged="OnPatchChanged"/>
+   <Grid ColumnDefinitions="*,Auto"><Label Text="Noise Mix"/><Label x:Name="NoiseLabel" Grid.Column="1" Text="0%"/></Grid><Slider x:Name="NoiseSlider" Minimum="0" Maximum="1" Value="0" ValueChanged="OnPatchChanged"/>
+  </VerticalStackLayout></Border>
+
+  <Border BackgroundColor="{StaticResource CardBackground}" Stroke="{StaticResource Success}" Padding="15" StrokeShape="RoundRectangle 16"><VerticalStackLayout Spacing="9">
+   <Label Text="VCF + DRIVE" TextColor="{StaticResource Success}" FontSize="18" FontAttributes="Bold"/>
+   <Grid ColumnDefinitions="*,Auto"><Label Text="Cutoff"/><Label x:Name="CutoffLabel" Grid.Column="1" Text="4000 Hz"/></Grid><Slider x:Name="CutoffSlider" Minimum="80" Maximum="16000" Value="4000" ValueChanged="OnPatchChanged"/>
+   <Grid ColumnDefinitions="*,Auto"><Label Text="Resonance"/><Label x:Name="ResonanceLabel" Grid.Column="1" Text="15%"/></Grid><Slider x:Name="ResonanceSlider" Minimum="0" Maximum="0.95" Value="0.15" ValueChanged="OnPatchChanged"/>
+   <Grid ColumnDefinitions="*,Auto"><Label Text="Drive"/><Label x:Name="DriveLabel" Grid.Column="1" Text="0%"/></Grid><Slider x:Name="DriveSlider" Minimum="0" Maximum="1" Value="0" ValueChanged="OnPatchChanged"/>
+  </VerticalStackLayout></Border>
+
+  <Border BackgroundColor="{StaticResource CardBackground}" Stroke="#C4A7E7" Padding="15" StrokeShape="RoundRectangle 16"><VerticalStackLayout Spacing="9">
+   <Label Text="ADSR + VCA" TextColor="#C4A7E7" FontSize="18" FontAttributes="Bold"/>
+   <Grid ColumnDefinitions="*,Auto"><Label Text="Attack"/><Label x:Name="AttackLabel" Grid.Column="1" Text="0.08 s"/></Grid><Slider x:Name="AttackSlider" Minimum="0.01" Maximum="2" Value="0.08" ValueChanged="OnPatchChanged"/>
+   <Grid ColumnDefinitions="*,Auto"><Label Text="Decay"/><Label x:Name="DecayLabel" Grid.Column="1" Text="0.25 s"/></Grid><Slider x:Name="DecaySlider" Minimum="0.01" Maximum="2" Value="0.25" ValueChanged="OnPatchChanged"/>
+   <Grid ColumnDefinitions="*,Auto"><Label Text="Sustain"/><Label x:Name="SustainLabel" Grid.Column="1" Text="65%"/></Grid><Slider x:Name="SustainSlider" Minimum="0" Maximum="1" Value="0.65" ValueChanged="OnPatchChanged"/>
+   <Grid ColumnDefinitions="*,Auto"><Label Text="Release"/><Label x:Name="ReleaseLabel" Grid.Column="1" Text="0.60 s"/></Grid><Slider x:Name="ReleaseSlider" Minimum="0.01" Maximum="3" Value="0.6" ValueChanged="OnPatchChanged"/>
+  </VerticalStackLayout></Border>
+
+  <Border BackgroundColor="{StaticResource CardBackground}" Stroke="#5BC0EB" Padding="15" StrokeShape="RoundRectangle 16"><VerticalStackLayout Spacing="9">
+   <Label Text="LFO + DELAY" TextColor="#5BC0EB" FontSize="18" FontAttributes="Bold"/>
+   <Grid ColumnDefinitions="*,Auto"><Label Text="LFO Rate"/><Label x:Name="LfoRateLabel" Grid.Column="1" Text="3.0 Hz"/></Grid><Slider x:Name="LfoRateSlider" Minimum="0" Maximum="12" Value="3" ValueChanged="OnPatchChanged"/>
+   <Grid ColumnDefinitions="*,Auto"><Label Text="Pitch Depth"/><Label x:Name="LfoDepthLabel" Grid.Column="1" Text="0%"/></Grid><Slider x:Name="LfoDepthSlider" Minimum="0" Maximum="1" Value="0" ValueChanged="OnPatchChanged"/>
+   <Grid ColumnDefinitions="*,Auto"><Label Text="Delay Time"/><Label x:Name="DelayLabel" Grid.Column="1" Text="0.25 s"/></Grid><Slider x:Name="DelaySlider" Minimum="0" Maximum="1" Value="0.25" ValueChanged="OnPatchChanged"/>
+   <Grid ColumnDefinitions="*,Auto"><Label Text="Feedback"/><Label x:Name="FeedbackLabel" Grid.Column="1" Text="25%"/></Grid><Slider x:Name="FeedbackSlider" Minimum="0" Maximum="0.85" Value="0.25" ValueChanged="OnPatchChanged"/>
+  </VerticalStackLayout></Border>
+
+  <Border BackgroundColor="#17283E" Stroke="{StaticResource Primary}" Padding="15" StrokeShape="RoundRectangle 16"><VerticalStackLayout Spacing="10">
+   <Label Text="PERFORM + SEQUENCER" TextColor="{StaticResource Primary}" FontSize="18" FontAttributes="Bold"/>
+   <Grid ColumnDefinitions="*,Auto"><Label Text="Tempo"/><Label x:Name="TempoLabel" Grid.Column="1" Text="120 BPM"/></Grid><Slider x:Name="TempoSlider" Minimum="50" Maximum="200" Value="120" ValueChanged="OnPatchChanged"/>
+   <Grid ColumnDefinitions="*,*" ColumnSpacing="8"><Button Text="♪ NOTEを鳴らす" Clicked="OnNoteClicked" BackgroundColor="{StaticResource Success}" TextColor="#0A1C18"/><Button x:Name="SequenceButton" Grid.Column="1" Text="▶ SEQUENCE" Clicked="OnSequenceClicked" BackgroundColor="{StaticResource Primary}" TextColor="#081426"/></Grid>
+   <Button x:Name="DroneButton" Text="▶ DRONE START" Clicked="OnDroneClicked" BackgroundColor="{StaticResource Accent}" TextColor="#241807" FontAttributes="Bold" HeightRequest="50"/>
+   <Label x:Name="StudioStatusLabel" Text="停止中 — パッチを作って演奏しよう" HorizontalTextAlignment="Center" FontSize="13"/>
+  </VerticalStackLayout></Border>
+ </VerticalStackLayout></ScrollView>
+</ContentPage>

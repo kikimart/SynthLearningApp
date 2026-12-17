@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SynthLearningApp.Lesson2Page"
+             Title="ADSR エンベロープ"
+             BackgroundColor="{StaticResource PageBackground}">
+ <ScrollView><VerticalStackLayout Padding="20" Spacing="16">
+  <Label Text="LESSON 02　初心者向け" TextColor="{StaticResource Accent}" FontSize="12" FontAttributes="Bold"/>
+  <Label Text="音の形を時間でデザインしよう" FontSize="25" FontAttributes="Bold"/>
+  <Border BackgroundColor="#2B231B" Stroke="{StaticResource Accent}" Padding="14" StrokeShape="RoundRectangle 14">
+   <VerticalStackLayout Spacing="5">
+    <Label Text="今日の学習目標" TextColor="{StaticResource Accent}" FontAttributes="Bold"/>
+    <Label Text="ADSR の4段階を操作し、鍵盤を押してから離すまでの音量変化を説明できるようになろう。" FontSize="14"/>
+   </VerticalStackLayout>
+  </Border>
+
+  <Border BackgroundColor="{StaticResource CardBackground}" Stroke="#334155" Padding="16" StrokeShape="RoundRectangle 16">
+   <VerticalStackLayout Spacing="10">
+    <Label Text="ADSR — 音量の時間変化" FontSize="18" FontAttributes="Bold"/>
+    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="5">
+     <Border BackgroundColor="#243B53" Padding="8" StrokeShape="RoundRectangle 8"><VerticalStackLayout><Label Text="A" HorizontalTextAlignment="Center" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource Primary}"/><Label Text="立ち上がり" HorizontalTextAlignment="Center" FontSize="10"/></VerticalStackLayout></Border>
+     <Border Grid.Column="1" BackgroundColor="#3B3023" Padding="8" StrokeShape="RoundRectangle 8"><VerticalStackLayout><Label Text="D" HorizontalTextAlignment="Center" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource Accent}"/><Label Text="減衰" HorizontalTextAlignment="Center" FontSize="10"/></VerticalStackLayout></Border>
+     <Border Grid.Column="2" BackgroundColor="#183A34" Padding="8" StrokeShape="RoundRectangle 8"><VerticalStackLayout><Label Text="S" HorizontalTextAlignment="Center" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource Success}"/><Label Text="持続" HorizontalTextAlignment="Center" FontSize="10"/></VerticalStackLayout></Border>
+     <Border Grid.Column="3" BackgroundColor="#30283D" Padding="8" StrokeShape="RoundRectangle 8"><VerticalStackLayout><Label Text="R" HorizontalTextAlignment="Center" FontSize="22" FontAttributes="Bold" TextColor="#C4A7E7"/><Label Text="余韻" HorizontalTextAlignment="Center" FontSize="10"/></VerticalStackLayout></Border>
+    </Grid>
+    <Label x:Name="EnvelopeSummaryLabel" Text="すばやく立ち上がり、少し減衰して、70%で持続し、ゆっくり消える音です。" FontSize="13"/>
+   </VerticalStackLayout>
+  </Border>
+
+  <Border BackgroundColor="{StaticResource CardBackground}" Stroke="#334155" Padding="16" StrokeShape="RoundRectangle 16">
+   <VerticalStackLayout Spacing="9">
+    <Grid ColumnDefinitions="*,Auto"><Label Text="Attack — 音が最大になるまで" FontAttributes="Bold"/><Label x:Name="AttackValueLabel" Grid.Column="1" Text="0.10 秒" TextColor="{StaticResource Primary}"/></Grid>
+    <Slider x:Name="AttackSlider" Minimum="0.01" Maximum="2" Value="0.1" ValueChanged="OnEnvelopeChanged"/>
+    <Grid ColumnDefinitions="*,Auto"><Label Text="Decay — 持続音量まで下がる時間" FontAttributes="Bold"/><Label x:Name="DecayValueLabel" Grid.Column="1" Text="0.30 秒" TextColor="{StaticResource Accent}"/></Grid>
+    <Slider x:Name="DecaySlider" Minimum="0.01" Maximum="2" Value="0.3" ValueChanged="OnEnvelopeChanged"/>
+    <Grid ColumnDefinitions="*,Auto"><Label Text="Sustain — 押している間の音量" FontAttributes="Bold"/><Label x:Name="SustainValueLabel" Grid.Column="1" Text="70%" TextColor="{StaticResource Success}"/></Grid>
+    <Slider x:Name="SustainSlider" Minimum="0" Maximum="1" Value="0.7" ValueChanged="OnEnvelopeChanged"/>
+    <Grid ColumnDefinitions="*,Auto"><Label Text="Release — 離してから消える時間" FontAttributes="Bold"/><Label x:Name="ReleaseValueLabel" Grid.Column="1" Text="0.80 秒" TextColor="#C4A7E7"/></Grid>
+    <Slider x:Name="ReleaseSlider" Minimum="0.01" Maximum="3" Value="0.8" ValueChanged="OnEnvelopeChanged"/>
+    <Button x:Name="PlayEnvelopeButton" Text="▶ ADSR を聴く" Clicked="OnPlayEnvelopeClicked" BackgroundColor="{StaticResource Success}" TextColor="#0A1C18" FontAttributes="Bold" CornerRadius="12" HeightRequest="52" Margin="0,8,0,0"/>
+    <Label x:Name="PlaybackStatusLabel" Text="停止中" FontSize="13" HorizontalTextAlignment="Center"/>
+   </VerticalStackLayout>
+  </Border>
+
+  <Border BackgroundColor="#152B29" Stroke="{StaticResource Success}" Padding="14" StrokeShape="RoundRectangle 14">
+   <VerticalStackLayout Spacing="5">
+    <Label Text="やってみよう" TextColor="{StaticResource Success}" FontAttributes="Bold"/>
+    <Label Text="Attack を短くすると打楽器のように素早く、長くするとパッドのようにゆっくり始まります。Release を変えて余韻の違いも比べてみましょう。" FontSize="13"/>
+   </VerticalStackLayout>
+  </Border>
+  <Border BackgroundColor="#24202D" Stroke="#5D4D76" Padding="14" StrokeShape="RoundRectangle 14">
+   <VerticalStackLayout Spacing="5"><Label Text="確認できたかな？" FontAttributes="Bold"/><Label Text="□ ADSR の4文字が表す段階を言える&#10;□ Sustain だけが時間ではなく音量だと説明できる&#10;□ Attack と Release で音の印象が変わることを言える" FontSize="13"/></VerticalStackLayout>
+  </Border>
+  <Button Text="全16レッスンを見る" Clicked="OnCatalogClicked" BackgroundColor="#253044" TextColor="White" BorderColor="{StaticResource Primary}" BorderWidth="1" CornerRadius="12" HeightRequest="48"/>
+ </VerticalStackLayout></ScrollView>
+</ContentPage>

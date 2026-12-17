@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="SynthLearningApp.MainPage" Title="シンセ学習" BackgroundColor="{StaticResource PageBackground}">
+ <ScrollView><VerticalStackLayout Padding="20" Spacing="16">
+  <Label Text="LESSON 01　初心者向け" TextColor="{StaticResource Primary}" FontSize="12" FontAttributes="Bold" />
+  <Label Text="音はどのように作られる？" FontSize="25" FontAttributes="Bold" />
+  <Border BackgroundColor="#15263A" Stroke="#34577A" Padding="14" StrokeShape="RoundRectangle 14"><VerticalStackLayout Spacing="5">
+   <Label Text="今日の学習目標" TextColor="{StaticResource Primary}" FontAttributes="Bold"/>
+   <Label Text="波形と周波数で音を作り、音量を調整して、スピーカーへ送るまでの流れを理解しよう。" FontSize="14"/>
+  </VerticalStackLayout></Border>
+  <Grid ColumnDefinitions="*,Auto,*,Auto,*" ColumnSpacing="6">
+   <Border BackgroundColor="#17283E" Stroke="{StaticResource Primary}" Padding="9" StrokeShape="RoundRectangle 10"><VerticalStackLayout HorizontalOptions="Center"><Label Text="STEP 1" FontSize="9"/><Label Text="VCO" FontAttributes="Bold"/><Label Text="音を作る" FontSize="10"/></VerticalStackLayout></Border>
+   <Label Grid.Column="1" Text="→" VerticalOptions="Center" TextColor="{StaticResource Accent}"/>
+   <Border Grid.Column="2" BackgroundColor="#2B231B" Stroke="{StaticResource Accent}" Padding="9" StrokeShape="RoundRectangle 10"><VerticalStackLayout HorizontalOptions="Center"><Label Text="STEP 2" FontSize="9"/><Label Text="VOLUME" FontAttributes="Bold"/><Label Text="音量を変える" FontSize="10"/></VerticalStackLayout></Border>
+   <Label Grid.Column="3" Text="→" VerticalOptions="Center" TextColor="{StaticResource Success}"/>
+   <Border Grid.Column="4" BackgroundColor="#152B29" Stroke="{StaticResource Success}" Padding="9" StrokeShape="RoundRectangle 10"><VerticalStackLayout HorizontalOptions="Center"><Label Text="STEP 3" FontSize="9"/><Label Text="OUTPUT" FontAttributes="Bold"/><Label Text="音を出す" FontSize="10"/></VerticalStackLayout></Border>
+  </Grid>
+  <Border BackgroundColor="{StaticResource CardBackground}" Stroke="#334155" Padding="16" StrokeShape="RoundRectangle 16"><VerticalStackLayout Spacing="11">
+   <Label Text="1. VCO — 音の材料を作る" FontSize="18" FontAttributes="Bold"/>
+   <Label Text="学習目的：波形で音色が、周波数で音の高さが変わることを体験します。" FontSize="13"/>
+   <Label Text="波形" FontAttributes="Bold"/>
+   <Picker x:Name="WaveformPicker" Title="波形を選ぶ" SelectedIndex="0" TextColor="White" BackgroundColor="#253044" SelectedIndexChanged="OnWaveformChanged">
+    <Picker.Items><x:String>サイン波（なめらか）</x:String><x:String>矩形波（電子的）</x:String><x:String>ノコギリ波（明るい）</x:String><x:String>三角波（やわらかい）</x:String></Picker.Items>
+   </Picker>
+   <Grid ColumnDefinitions="*,Auto"><Label Text="周波数（音の高さ）" FontAttributes="Bold"/><Label x:Name="FrequencyValueLabel" Grid.Column="1" Text="440 Hz" TextColor="{StaticResource Primary}" FontAttributes="Bold"/></Grid>
+   <Slider x:Name="FrequencySlider" Minimum="110" Maximum="880" Value="440" ValueChanged="OnFrequencyChanged"/>
+   <Label Text="やってみよう：220 Hz と 440 Hz を聴き比べよう。2倍になると1オクターブ高くなります。" FontSize="12"/>
+  </VerticalStackLayout></Border>
+  <Border BackgroundColor="{StaticResource CardBackground}" Stroke="#334155" Padding="16" StrokeShape="RoundRectangle 16"><VerticalStackLayout Spacing="11">
+   <Label Text="2. VOLUME — 音の大きさを変える" FontSize="18" FontAttributes="Bold"/>
+   <Label Text="学習目的：元の波形は変えず、振幅を小さくすると音が小さくなることを理解します。" FontSize="13"/>
+   <Grid ColumnDefinitions="*,Auto"><Label Text="音量" FontAttributes="Bold"/><Label x:Name="VolumeValueLabel" Grid.Column="1" Text="25%" TextColor="{StaticResource Accent}" FontAttributes="Bold"/></Grid>
+   <Slider x:Name="VolumeSlider" Minimum="0" Maximum="1" Value="0.25" ValueChanged="OnVolumeChanged"/>
+   <Label Text="安全のため、最初は小さな音量で試してください。" FontSize="12"/>
+  </VerticalStackLayout></Border>
+  <Border BackgroundColor="{StaticResource CardBackground}" Stroke="#334155" Padding="16" StrokeShape="RoundRectangle 16"><VerticalStackLayout Spacing="11">
+   <Label Text="3. OUTPUT — 音を外へ送る" FontSize="18" FontAttributes="Bold"/>
+   <Label Text="学習目的：VCO → VOLUME → OUTPUT という信号の流れを説明できるようになります。" FontSize="13"/>
+   <Button x:Name="PlayButton" Text="▶ 音を鳴らす" Clicked="OnPlayClicked" BackgroundColor="{StaticResource Success}" TextColor="#0A1C18" FontAttributes="Bold" CornerRadius="12" HeightRequest="52"/>
+   <Label x:Name="StatusLabel" Text="停止中：設定を選んで再生してみよう" FontSize="13" HorizontalTextAlignment="Center"/>
+  </VerticalStackLayout></Border>
+  <Border BackgroundColor="#24202D" Stroke="#5D4D76" Padding="14" StrokeShape="RoundRectangle 14"><VerticalStackLayout Spacing="5"><Label Text="確認できたかな？" FontAttributes="Bold"/><Label Text="□ 波形による音色の違いを言える&#10;□ 周波数と音の高さの関係を言える&#10;□ VCO → VOLUME → OUTPUT の順を説明できる" FontSize="13"/></VerticalStackLayout></Border>
+  <Button Text="LESSON 2 へ進む →" Clicked="OnLesson2Clicked" BackgroundColor="{StaticResource Primary}" TextColor="#081426" FontAttributes="Bold" CornerRadius="12" HeightRequest="52"/>
+  <Button Text="全16レッスンを見る" Clicked="OnCatalogClicked" BackgroundColor="#253044" TextColor="White" BorderColor="{StaticResource Primary}" BorderWidth="1" CornerRadius="12" HeightRequest="48"/>
+  <Button Text="🎛 MODULAR PLAYGROUNDを開く" Clicked="OnStudioClicked" BackgroundColor="{StaticResource Accent}" TextColor="#241807" FontAttributes="Bold" CornerRadius="12" HeightRequest="52"/>
+ </VerticalStackLayout></ScrollView>
+</ContentPage>
